@@ -1,0 +1,17 @@
+name: Server Health Check CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  test-script:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Run system-info script
+        run: |
+          chmod +x system-info.sh
+          ./system-info.sh
